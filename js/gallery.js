@@ -1,5 +1,8 @@
 /*Name this external file gallery.js*/
-
+let imageDiv = document.getElementById("image");
+console.log(imageDiv);
+let previewImages = document.querySelectorAll("img");
+console.log(previewImages);
 function upDate(previewPic){
  /* In this function you should 
     1) change the url for the background image of the div with the id = "image" 
@@ -8,7 +11,6 @@ function upDate(previewPic){
     2) Change the text  of the div with the id = "image" 
     to the alt text of the preview image 
     */
-   const imageDiv = document.getElementById("image");
    imageDiv.style.backgroundImage = `url(${previewPic.src})`;
    imageDiv.innerHTML = previewPic.alt;
 
@@ -23,8 +25,27 @@ function upDate(previewPic){
     2) Change the text  of the div with the id = "image" 
     back to the original text.  You can use the html code to see what that original text was
     */
-    const imageDiv = document.getElementById("image");
     imageDiv.style.backgroundImage = "url('')";
     imageDiv.innerHTML = "Hover over an image below to display here.";
 		
 	}
+previewImages.forEach(img => {
+    img.setAttribute("tabindex", "0");
+    img.addEventListener("focus", function() {
+        upDate(img);
+        console.log(img.src);
+    });
+    img.addEventListener("blur", function() {
+        unDo();
+    });
+    img.addEventListener("mouseover", function() {
+        upDate(img);
+        console.log(img.src);
+    });
+    img.addEventListener("mouseout", function() {
+        unDo();
+    });
+});
+
+
+
